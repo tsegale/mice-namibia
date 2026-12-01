@@ -174,6 +174,23 @@ test("a venue with tags and gallery can be created and filtered on the site", as
   assert.match(page.text, /1 of 2: Lobby/);
 });
 
+test("the admin shows a test-site banner everywhere except on production", async () => {
+  assert.notEqual(app.locals.siteEnv, "production", "tests run as a non-production site");
+  for (const url of ["/admin", "/admin/venues", "/admin/account"]) {
+    const page = await agent.get(url);
+    assert.match(page.text, /<strong>Test site:<\/strong> changes here do NOT appear on mice\.zusammentravels\.com\./, url);
+    assert.match(page.text, /href="https:\/\/mice\.zusammentravels\.com\/admin"/, url);
+  }
+  assert.match((await request(app).get("/admin/login")).text, /data-env-banner/, "the login page warns before anyone signs in");
+  const prod = createApp();
+  prod.locals.siteEnv = "production";
+  const prodAgent = await loggedInAgent(prod);
+  for (const url of ["/admin", "/admin/venues"]) assert.doesNotMatch((await prodAgent.get(url)).text, /data-env-banner|Test site:/, url);
+  assert.doesNotMatch((await request(prod).get("/admin/login")).text, /data-env-banner/);
+  assert.doesNotMatch((await request(app).get("/")).text, /data-env-banner/, "never on the public site");
+  await prod.locals.close?.();
+});
+
 /* Blog ----------------------------------------------------------------------------- */
 
 test("a scheduled article stays hidden until its time, with reading time worked out", async () => {

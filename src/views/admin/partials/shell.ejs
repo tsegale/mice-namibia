@@ -29,6 +29,7 @@
   const initials = (currentUser.name || '?').split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 %>
 <a class="visually-hidden" href="#main">Skip to content</a>
+<%- include('env-banner') %>
 <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
   <a class="sidebar-brand" href="/admin">
     <img src="/assets/images/zusammen-logo.png" alt="" width="40" height="43">

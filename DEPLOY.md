@@ -107,6 +107,9 @@ NODE_ENV=production
 SITE_ENV=staging
 TRUST_PROXY=true
 BASE_URL=https://staging.zusammentravels.com
+# Optional: the live site the admin's orange "Test site" banner links to
+# (shown whenever SITE_ENV is not production). Defaults to this address.
+# LIVE_SITE_URL=https://mice.zusammentravels.com
 
 DB_HOST=localhost
 DB_PORT=3306

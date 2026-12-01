@@ -1,0 +1,8 @@
+<%# Shown on every admin page unless this is the production site. %>
+<% if (siteEnv !== 'production') { %>
+<div class="env-banner" role="note" data-env-banner>
+  <svg class="icon" aria-hidden="true"><use href="/admin/icons.svg#i-alert"/></svg>
+  <p><strong>Test site:</strong> changes here do NOT appear on <%= liveSiteHost %>.</p>
+  <a href="<%= liveSiteUrl %>/admin">Open the live admin</a>
+</div>
+<% } %>

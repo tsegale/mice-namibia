@@ -45,6 +45,8 @@ function createApp({ sessionStore } = {}) {
     C: require("./views/components"),
     siteEnv: config.siteEnv,
     baseUrl: config.baseUrl,
+    liveSiteUrl: config.liveSiteUrl,
+    liveSiteHost: new URL(config.liveSiteUrl).host,
     // ?v= on every CSS/JS link: changes with each deployed commit.
     assetVersion: assetVersion(),
   });

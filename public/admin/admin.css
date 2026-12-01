@@ -51,6 +51,7 @@
   --muted: #5F6676;
   --sidebar-w: 248px;
   --topbar-h: 64px;
+  --env-bar-h: 0px;
   --radius: 12px;
   --shadow-1: 0 1px 2px rgba(15, 28, 63, 0.06), 0 1px 3px rgba(15, 28, 63, 0.06);
   --shadow-2: 0 12px 32px rgba(15, 28, 63, 0.16);
@@ -79,7 +80,7 @@ img { display: block; max-width: 100%; }
 
 /* Sidebar ----------------------------------------------------------------- */
 .sidebar {
-  position: fixed; inset: 0 auto 0 0; z-index: 100;
+  position: fixed; inset: var(--env-bar-h) auto 0 0; z-index: 100;
   width: var(--sidebar-w);
   display: flex; flex-direction: column;
   background: var(--navy-900);
@@ -125,7 +126,7 @@ img { display: block; max-width: 100%; }
 
 /* Topbar ------------------------------------------------------------------ */
 .topbar {
-  position: fixed; top: 0; right: 0; left: var(--sidebar-w); z-index: 50;
+  position: fixed; top: var(--env-bar-h); right: 0; left: var(--sidebar-w); z-index: 50;
   height: var(--topbar-h);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 0 28px;
@@ -150,7 +151,7 @@ img { display: block; max-width: 100%; }
 .hamburger:hover { background: var(--bg); }
 
 /* Main -------------------------------------------------------------------- */
-.main { margin: var(--topbar-h) 0 0 var(--sidebar-w); padding: 28px; min-height: calc(100vh - var(--topbar-h)); }
+.main { margin: calc(var(--topbar-h) + var(--env-bar-h)) 0 0 var(--sidebar-w); padding: 28px; min-height: calc(100vh - var(--topbar-h) - var(--env-bar-h)); }
 .page-intro { margin-bottom: 22px; color: var(--muted); max-width: 70ch; }
 .page-intro strong { color: var(--text); }
 
@@ -361,6 +362,24 @@ select {
 .alert-info { background: var(--blue-50); color: var(--blue-700); }
 .alert-warn { background: var(--orange-50); color: var(--orange-700); }
 
+/* Test-site banner (every admin page when SITE_ENV is not production) ------ */
+:root:has(.env-banner) { --env-bar-h: 40px; }
+.env-banner {
+  position: fixed; top: 0; right: 0; left: 0; z-index: 300;
+  height: var(--env-bar-h); padding: 0 16px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--orange-500); color: var(--navy-900);
+  font-size: 13.5px; line-height: 1.25;
+}
+.env-banner p { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.env-banner a { flex: none; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.env-banner a:focus-visible { outline-color: var(--navy-900); }
+@media (max-width: 720px) {
+  :root:has(.env-banner) { --env-bar-h: 56px; }
+  .env-banner { justify-content: flex-start; font-size: 12.5px; }
+  .env-banner p { white-space: normal; }
+}
+
 /* Slide-in panel ----------------------------------------------------------- */
 .panel-overlay {
   position: fixed; inset: 0; z-index: 200;
@@ -369,7 +388,7 @@ select {
 }
 .panel-overlay.open { opacity: 1; pointer-events: auto; }
 .panel {
-  position: fixed; top: 0; right: 0; bottom: 0; z-index: 201;
+  position: fixed; top: var(--env-bar-h); right: 0; bottom: 0; z-index: 201;
   width: min(640px, 100vw);
   display: flex; flex-direction: column;
   background: var(--card); box-shadow: -8px 0 32px rgba(15, 28, 63, 0.18);
@@ -507,7 +526,7 @@ tbody[aria-busy="true"] { cursor: progress; }
 
 /* Login ------------------------------------------------------------------------ */
 .login-body {
-  min-height: 100vh; display: grid; place-items: center; padding: 20px;
+  min-height: 100vh; display: grid; place-items: center; padding: calc(20px + var(--env-bar-h)) 20px 20px;
   background-color: var(--navy-900);
 }
 .login-card { width: 100%; max-width: 420px; padding: 40px 36px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }

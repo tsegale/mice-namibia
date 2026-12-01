@@ -32,6 +32,9 @@ const schema = z.object({
     .transform((v) => (/^\d+$/.test(v.trim()) ? Number(v) : v.trim()))
     .refine((v) => (typeof v === "number" ? v > 0 && v < 65536 : v.length > 0), "PORT must be a port number or a socket path"),
   BASE_URL: z.url().default("http://localhost:3000"),
+  // The live site. On staging and local copies the admin shows a banner that
+  // links here, so nobody edits the test copy believing it is the real one.
+  LIVE_SITE_URL: z.url().default("https://mice.zusammentravels.com"),
 
   DB_HOST: z.string().min(1).default("127.0.0.1"),
   DB_PORT: z.coerce.number().int().positive().default(3306),
@@ -78,6 +81,7 @@ function load(env = process.env) {
     siteEnv: c.SITE_ENV,
     port: c.PORT,
     baseUrl: c.BASE_URL.replace(/\/$/, ""),
+    liveSiteUrl: c.LIVE_SITE_URL.replace(/\/$/, ""),
     db: {
       host: c.DB_HOST,
       port: c.DB_PORT,
