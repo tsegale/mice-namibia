@@ -3,6 +3,11 @@
     <% if (s.is_sample) { %>
     <div class="alert alert-warn"><svg class="icon" aria-hidden="true"><use href="/admin/icons.svg#i-alert"/></svg><span>This is a stock "Sample" card that only holds the layout. It is hidden automatically once a real speaker is published. To add a real person, use "Add speaker" instead.</span></div>
     <% } %>
+
+    <div class="panel-section">
+      <div class="panel-section-label">Website status</div>
+      <%- include('../fields/status', { value: s.status }) %>
+    </div>
     <div class="panel-section">
       <div class="panel-section-label">Speaker</div>
       <%- include('../fields/input', { name: 'name', label: 'Name', value: s.name, required: true, maxlength: 160, attrs: ' autofocus' }) %>
@@ -26,6 +31,5 @@
       <% } %>
       <%- include('../fields/checkbox', { name: 'show_on_home', label: 'Feature on the homepage', checked: s.show_on_home, hint: 'The homepage shows four featured speakers.' }) %>
       <%- include('../fields/input', { name: 'sort_order', type: 'number', label: 'Display order', value: s.sort_order, attrs: ' min="0" max="999"', hint: 'Lower numbers show first.' }) %>
-      <%- include('../fields/status', { value: s.status }) %>
     </div>
 <%- include('../partials/panel-form-end', { deleteUrl: editing ? `/admin/speakers/${s.id}` : null, deleteLabel: `"${s.name}"` }) %>

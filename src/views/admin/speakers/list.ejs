@@ -18,7 +18,7 @@
             <td><button type="button" class="td-title btn-link" data-open-panel="/admin/speakers/<%= s.id %>/edit" data-deep-link="?edit=<%= s.id %>"><%= s.name %></button><span class="td-sub"><%= [s.role, s.organisation].filter(Boolean).join(', ') %></span></td>
             <td class="hide-sm"><%= (eventsBySpeaker[s.id] || []).join(', ') || '' %></td>
             <td><% if (s.is_sample) { %><span class="badge badge-sample">Sample card</span><% } else if (s.consent_confirmed) { %><span class="badge badge-published">Confirmed</span><% } else { %><span class="badge badge-new">Waiting</span><% } %></td>
-            <td><span class="badge badge-<%= s.status %>"><%= s.status === 'published' ? 'Published' : 'Draft' %></span><% if (s.show_on_home) { %> <span class="badge badge-read">Homepage</span><% } %></td>
+            <td><span class="badge badge-<%= s.status %>"><%= s.status === 'published' ? 'Live on website' : 'Hidden (draft)' %></span><% if (s.show_on_home) { %> <span class="badge badge-read">Homepage</span><% } %></td>
             <td class="td-actions">
               <button type="button" class="btn btn-ghost btn-sm btn-icon" data-open-panel="/admin/speakers/<%= s.id %>/edit" data-deep-link="?edit=<%= s.id %>" aria-label="Edit <%= s.name %>"><svg class="icon-sm" aria-hidden="true"><use href="/admin/icons.svg#i-edit"/></svg></button>
               <button type="button" class="btn btn-ghost btn-sm btn-icon btn-icon-danger" data-delete="/admin/speakers/<%= s.id %>" data-label="&quot;<%= s.name %>&quot;" aria-label="Delete <%= s.name %>"><svg class="icon-sm" aria-hidden="true"><use href="/admin/icons.svg#i-trash"/></svg></button>

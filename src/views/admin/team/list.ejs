@@ -46,7 +46,7 @@
             <td class="td-thumb hide-sm"><% if (m.photo) { %><img src="<%= imageUrl(m.photo, 640) %>" alt="" loading="lazy"><% } else { %><span class="thumb-empty"><svg class="icon-sm" aria-hidden="true"><use href="/admin/icons.svg#i-user"/></svg></span><% } %></td>
             <td><button type="button" class="td-title btn-link" data-open-panel="/admin/team/<%= m.id %>/edit" data-deep-link="?edit=<%= m.id %>"><%= m.name %></button><% if (m.role) { %><span class="td-sub"><%= m.role %></span><% } %></td>
             <td><% if (m.consent_confirmed) { %><span class="badge badge-published">Confirmed</span><% } else { %><span class="badge badge-new">Waiting</span><% } %></td>
-            <td><span class="badge badge-<%= m.status %>"><%= m.status === 'published' ? 'Published' : 'Draft' %></span></td>
+            <td><span class="badge badge-<%= m.status %>"><%= m.status === 'published' ? 'Live on website' : 'Hidden (draft)' %></span></td>
             <td class="td-actions">
               <button type="button" class="btn btn-ghost btn-sm btn-icon" data-open-panel="/admin/team/<%= m.id %>/edit" data-deep-link="?edit=<%= m.id %>" aria-label="Edit <%= m.name %>"><svg class="icon-sm" aria-hidden="true"><use href="/admin/icons.svg#i-edit"/></svg></button>
               <button type="button" class="btn btn-ghost btn-sm btn-icon btn-icon-danger" data-delete="/admin/team/<%= m.id %>" data-label="&quot;<%= m.name %>&quot;" aria-label="Delete <%= m.name %>"><svg class="icon-sm" aria-hidden="true"><use href="/admin/icons.svg#i-trash"/></svg></button>

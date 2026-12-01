@@ -174,6 +174,25 @@ test("a venue with tags and gallery can be created and filtered on the site", as
   assert.match(page.text, /1 of 2: Lobby/);
 });
 
+test("a venue saved as a draft says it is hidden, in the toast, the list and the panel", async () => {
+  const card = (await upload("photo.jpg")).body.media.id;
+  const cat = await db()("venue_categories").where({ name: "Hotels" }).first();
+  const res = await json(agent.post("/admin/venues")).send({ name: "Hidden Lodge", category_id: cat.id, tag_ids: [], city: "Windhoek", country_iso2: "na", description: "<p>Not live yet.</p>", card_media_id: card, gallery: [], featured_on_home: false, sort_order: 10, status: "draft" });
+  assert.equal(res.status, 201, JSON.stringify(res.body));
+  assert.equal(res.body.message, "Saved, but hidden from the website (draft)");
+  const list = await agent.get("/admin/venues");
+  assert.match(list.text, /Hidden Lodge[\s\S]*?<span class="badge badge-draft">Hidden \(draft\)<\/span>/);
+  assert.match(list.text, /<span class="badge badge-published">Live on website<\/span>/, "the published Test Lodge");
+  assert.doesNotMatch(list.text, />(Published|Draft)<\/span>/);
+  const v = await db()("venues").where({ slug: "hidden-lodge" }).first();
+  const panel = await agent.get(`/admin/venues/${v.id}/edit`);
+  const body = panel.text.slice(panel.text.indexOf('class="panel-body"'));
+  assert.ok(body.indexOf('data-field="status"') < body.indexOf('name="name"'), "the status choice comes first");
+  assert.match(panel.text, /Only &#34;Live on website&#34; items appear on the site\.|Only "Live on website" items appear on the site\./);
+  assert.match(panel.text, /value="draft" checked><span>Hidden \(draft\)/);
+  assert.equal((await request(app).get("/venues/hidden-lodge")).status, 404);
+});
+
 test("the admin shows a test-site banner everywhere except on production", async () => {
   assert.notEqual(app.locals.siteEnv, "production", "tests run as a non-production site");
   for (const url of ["/admin", "/admin/venues", "/admin/account"]) {

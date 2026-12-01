@@ -96,7 +96,7 @@ router.put(
     await db()("gallery_items").where({ id: existing.id }).update(row);
     if (existing.media_id !== row.media_id) await media.releaseIfUnused([existing.media_id]);
     await audit(req, { action: "update", entity: "gallery_item", entityId: existing.id, summary: `updated the gallery photo "${(row.alt || "no description").slice(0, 120)}"` });
-    res.json({ ok: true, message: row.status === "published" ? "Photo saved and live" : "Photo saved as a draft" });
+    res.json({ ok: true, message: row.status === "published" ? "Photo saved and live" : "Saved, but hidden from the website (draft)" });
   })
 );
 

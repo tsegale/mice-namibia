@@ -2,6 +2,11 @@
 <%- include('../partials/panel-form-start', { action: editing ? `/admin/venues/${v.id}` : '/admin/venues', method: editing ? 'PUT' : 'POST', title: editing ? `Edit ${v.name}` : 'Add a venue' }) %>
 
     <div class="panel-section">
+      <div class="panel-section-label">Website status</div>
+      <%- include('../fields/status', { value: v.status }) %>
+    </div>
+
+    <div class="panel-section">
       <div class="panel-section-label">The venue</div>
       <div class="form-row cols-2">
         <%- include('../fields/input', { name: 'name', label: 'Name', value: v.name, required: true, maxlength: 200, attrs: ' autofocus', placeholder: 'WICC', hint: 'As shown on cards and in the page heading.' }) %>
@@ -39,7 +44,6 @@
     <div class="panel-section">
       <div class="panel-section-label">Publishing</div>
       <%- include('../fields/checkbox', { name: 'featured_on_home', label: 'Show in the homepage carousel', checked: v.featured_on_home }) %>
-      <%- include('../fields/status', { value: v.status }) %>
     </div>
 
 <%- include('../partials/panel-form-end', { deleteUrl: editing ? `/admin/venues/${v.id}` : null, deleteLabel: `"${v.name}"`, viewUrl: editing && v.status === 'published' ? `/venues/${v.slug}` : null }) %>

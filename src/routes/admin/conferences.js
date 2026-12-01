@@ -168,7 +168,7 @@ router.post(
   "/",
   wrap(async (req, res) => {
     const { row } = await save(req, null);
-    res.status(201).json({ ok: true, message: row.status === "published" ? "Event published" : "Event saved as a draft" });
+    res.status(201).json({ ok: true, message: row.status === "published" ? "Event published" : "Saved, but hidden from the website (draft)" });
   })
 );
 
@@ -178,7 +178,7 @@ router.put(
     const existing = await db()("conferences").where({ id: req.params.id }).first();
     if (!existing) return next();
     const { row } = await save(req, existing);
-    res.json({ ok: true, message: row.status === "published" ? "Event saved and live" : "Event saved as a draft" });
+    res.json({ ok: true, message: row.status === "published" ? "Event saved and live" : "Saved, but hidden from the website (draft)" });
   })
 );
 

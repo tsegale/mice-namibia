@@ -120,7 +120,7 @@ router.post(
   "/",
   wrap(async (req, res) => {
     const row = await save(req, null);
-    res.status(201).json({ ok: true, message: isLive(row) ? "Team member published" : "Team member saved as a draft" });
+    res.status(201).json({ ok: true, message: isLive(row) ? "Team member published" : "Saved, but hidden from the website (draft)" });
   })
 );
 
@@ -130,7 +130,7 @@ router.put(
     const existing = await db()("team_members").where({ id: req.params.id }).first();
     if (!existing) return next();
     const row = await save(req, existing);
-    res.json({ ok: true, message: isLive(row) ? "Team member saved and live" : "Team member saved as a draft" });
+    res.json({ ok: true, message: isLive(row) ? "Team member saved and live" : "Saved, but hidden from the website (draft)" });
   })
 );
 

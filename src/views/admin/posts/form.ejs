@@ -2,6 +2,11 @@
 <%- include('../partials/panel-form-start', { action: editing ? `/admin/posts/${p.id}` : '/admin/posts', method: editing ? 'PUT' : 'POST', title: editing ? 'Edit article' : 'New article' }) %>
 
     <div class="panel-section">
+      <div class="panel-section-label">Website status</div>
+      <%- include('../fields/status', { value: p.status }) %>
+    </div>
+
+    <div class="panel-section">
       <div class="panel-section-label">Article</div>
       <%- include('../fields/input', { name: 'title', label: 'Title', value: p.title, required: true, maxlength: 200, count: true, attrs: ' autofocus' }) %>
       <div class="form-group">
@@ -25,7 +30,6 @@
 
     <div class="panel-section">
       <div class="panel-section-label">Publishing</div>
-      <%- include('../fields/status', { value: p.status }) %>
       <div class="form-row cols-2">
         <%- include('../fields/input', { name: 'published_local', type: 'datetime-local', label: 'Publish date and time', value: publishedLocal, hint: 'Namibian time. Pick a future time to schedule the article.' }) %>
         <%- include('../fields/input', { name: 'author_name', label: 'Author', value: p.author_name, required: true, maxlength: 120 }) %>

@@ -2,6 +2,11 @@
 <%- include('../partials/panel-form-start', { action: editing ? `/admin/conferences/${c.id}` : '/admin/conferences', method: editing ? 'PUT' : 'POST', title: editing ? `Edit ${c.short_title}` : 'Add an event' }) %>
 
     <div class="panel-section">
+      <div class="panel-section-label">Website status</div>
+      <%- include('../fields/status', { value: c.status }) %>
+    </div>
+
+    <div class="panel-section">
       <div class="panel-section-label">The event</div>
       <%- include('../fields/input', { name: 'title', label: 'Full title', value: c.title, required: true, maxlength: 255, attrs: ' autofocus', placeholder: 'International Conference on Education and New Learning Technologies (EDULEARN)' }) %>
       <div class="form-row cols-2">
@@ -59,7 +64,7 @@
           <tbody>
             <% prices.forEach((p) => { const base = `prices.${p.tier.id}`; %>
             <tr>
-              <th scope="row"><%= p.tier.name %><% if (p.tier.status !== 'published') { %> <span class="badge badge-draft">Draft</span><% } %></th>
+              <th scope="row"><%= p.tier.name %><% if (p.tier.status !== 'published') { %> <span class="badge badge-draft">Hidden (draft)</span><% } %></th>
               <td class="form-group"><label class="visually-hidden" for="f-<%= base %>.amount">Price for <%= p.tier.name %></label><input type="text" inputmode="decimal" id="f-<%= base %>.amount" name="<%= base %>.amount" value="<%= p.amount %>" placeholder="On request" autocomplete="off"></td>
               <td class="form-group"><label class="visually-hidden" for="f-<%= base %>.currency">Currency for <%= p.tier.name %></label><select id="f-<%= base %>.currency" name="<%= base %>.currency"><% currencies.forEach((code) => { %><option value="<%= code %>"<% if (code === p.currency) { %> selected<% } %>><%= code %></option><% }) %></select></td>
             </tr>
@@ -71,9 +76,5 @@
       <% } %>
     </div>
 
-    <div class="panel-section">
-      <div class="panel-section-label">Publishing</div>
-      <%- include('../fields/status', { value: c.status }) %>
-    </div>
 
 <%- include('../partials/panel-form-end', { deleteUrl: editing ? `/admin/conferences/${c.id}` : null, deleteLabel: `"${c.short_title}"`, viewUrl: editing && c.status === 'published' ? `/events/${c.slug}` : null }) %>

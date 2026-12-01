@@ -7,7 +7,7 @@
   <section class="card">
     <div class="card-header">
       <nav class="filter-bar" aria-label="Filter articles">
-        <% [['all', 'All', counts.all_count], ['published', 'Published', counts.published_count], ['scheduled', 'Scheduled', counts.scheduled_count], ['draft', 'Drafts', counts.draft_count]].forEach(([key, label, n]) => { %>
+        <% [['all', 'All', counts.all_count], ['published', 'Live on website', counts.published_count], ['scheduled', 'Scheduled', counts.scheduled_count], ['draft', 'Hidden (draft)', counts.draft_count]].forEach(([key, label, n]) => { %>
         <a class="filter-btn" href="/admin/posts<%= key === 'all' ? '' : '?show=' + key %>"<% if (filter === key) { %> aria-current="true"<% } %>><%= label %> (<%= Number(n || 0) %>)</a>
         <% }) %>
       </nav>
@@ -30,7 +30,7 @@
             <td><button type="button" class="td-title btn-link" data-open-panel="/admin/posts/<%= p.id %>/edit" data-wide data-deep-link="?edit=<%= p.id %>"><%= p.title %></button><span class="td-sub"><%= p.reading_minutes %> min read<% if (p.services_position) { %> &middot; Services page #<%= p.services_position %><% } %></span></td>
             <td class="hide-sm"><%= p.category || '' %></td>
             <td class="td-nowrap"><%= p.published_at ? formatDateTime(p.published_at) : 'Not set' %></td>
-            <td><% if (p.status === 'draft') { %><span class="badge badge-draft">Draft</span><% } else if (scheduled) { %><span class="badge badge-scheduled">Scheduled</span><% } else { %><span class="badge badge-published">Published</span><% } %></td>
+            <td><% if (p.status === 'draft') { %><span class="badge badge-draft">Hidden (draft)</span><% } else if (scheduled) { %><span class="badge badge-scheduled">Scheduled</span><% } else { %><span class="badge badge-published">Live on website</span><% } %></td>
             <td class="td-actions">
               <% if (p.status === 'published' && !scheduled) { %><a class="btn btn-ghost btn-sm btn-icon" href="/blog/<%= p.slug %>" target="_blank" rel="noopener" aria-label="View on the website"><svg class="icon-sm" aria-hidden="true"><use href="/admin/icons.svg#i-eye"/></svg></a><% } %>
               <button type="button" class="btn btn-ghost btn-sm btn-icon" data-open-panel="/admin/posts/<%= p.id %>/edit" data-wide data-deep-link="?edit=<%= p.id %>" aria-label="Edit"><svg class="icon-sm" aria-hidden="true"><use href="/admin/icons.svg#i-edit"/></svg></button>

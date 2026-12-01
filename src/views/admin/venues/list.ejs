@@ -7,7 +7,7 @@
   <section class="card">
     <div class="card-header">
       <nav class="filter-bar" aria-label="Filter venues">
-        <% [['all', 'All', counts.all_count], ['published', 'Published', counts.published_count], ['draft', 'Drafts', counts.draft_count]].forEach(([key, label, n]) => { %>
+        <% [['all', 'All', counts.all_count], ['published', 'Live on website', counts.published_count], ['draft', 'Hidden (draft)', counts.draft_count]].forEach(([key, label, n]) => { %>
         <a class="filter-btn" href="/admin/venues<%= key === 'all' ? '' : '?show=' + key %>"<% if (filter === key) { %> aria-current="true"<% } %>><%= label %> (<%= Number(n || 0) %>)</a>
         <% }) %>
       </nav>
@@ -31,7 +31,7 @@
             <td class="hide-sm"><%= v.category || 'None' %></td>
             <td class="hide-sm"><span class="inline"><img class="flag" src="/assets/images/flags/<%= v.country_iso2 %>.svg" alt="" width="20" height="15"><%= v.city %>, <%= v.country %></span></td>
             <td class="td-num hide-sm"><%= n %><% if (n < 10) { %> <span class="badge badge-new" title="The brief asks for 10 photos">needs <%= 10 - n %></span><% } %></td>
-            <td><span class="badge badge-<%= v.status %>"><%= v.status === 'published' ? 'Published' : 'Draft' %></span><% if (v.featured_on_home) { %> <span class="badge badge-read">Homepage</span><% } %></td>
+            <td><span class="badge badge-<%= v.status %>"><%= v.status === 'published' ? 'Live on website' : 'Hidden (draft)' %></span><% if (v.featured_on_home) { %> <span class="badge badge-read">Homepage</span><% } %></td>
             <td class="td-actions">
               <% if (v.status === 'published') { %><a class="btn btn-ghost btn-sm btn-icon" href="/venues/<%= v.slug %>" target="_blank" rel="noopener" aria-label="View <%= v.name %> on the website"><svg class="icon-sm" aria-hidden="true"><use href="/admin/icons.svg#i-eye"/></svg></a><% } %>
               <button type="button" class="btn btn-ghost btn-sm btn-icon" data-open-panel="/admin/venues/<%= v.id %>/edit" data-wide data-deep-link="?edit=<%= v.id %>" aria-label="Edit <%= v.name %>"><svg class="icon-sm" aria-hidden="true"><use href="/admin/icons.svg#i-edit"/></svg></button>

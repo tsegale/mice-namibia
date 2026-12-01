@@ -126,7 +126,7 @@ async function save(req, existing) {
 }
 
 function message(row) {
-  if (row.status === "draft") return "Article saved as a draft";
+  if (row.status === "draft") return "Saved, but hidden from the website (draft)";
   return row.published_at > new Date() ? "Article scheduled" : "Article published";
 }
 

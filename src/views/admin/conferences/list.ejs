@@ -7,7 +7,7 @@
   <section class="card">
     <div class="card-header">
       <nav class="filter-bar" aria-label="Filter events">
-        <% [['all', 'All', counts.all_count], ['upcoming', 'Upcoming', counts.upcoming_count], ['past', 'Past', counts.past_count], ['draft', 'Drafts', counts.draft_count]].forEach(([key, label, n]) => { %>
+        <% [['all', 'All', counts.all_count], ['upcoming', 'Upcoming', counts.upcoming_count], ['past', 'Past', counts.past_count], ['draft', 'Hidden (draft)', counts.draft_count]].forEach(([key, label, n]) => { %>
         <a class="filter-btn" href="/admin/conferences<%= key === 'all' ? '' : '?show=' + key %>"<% if (filter === key) { %> aria-current="true"<% } %>><%= label %> (<%= Number(n || 0) %>)</a>
         <% }) %>
       </nav>
@@ -31,9 +31,9 @@
             <td class="td-nowrap"><%= C.conferences.helpers.dateLong(c) %><span class="td-sub"><%= C.conferences.helpers.timeRange(c) %> local</span></td>
             <td class="hide-sm"><span class="inline"><img class="flag" src="/assets/images/flags/<%= c.country_iso2 %>.svg" alt="" width="20" height="15"><%= c.city %>, <%= c.country %></span></td>
             <td>
-              <% if (c.status === 'draft') { %><span class="badge badge-draft">Draft</span>
-              <% } else if (past) { %><span class="badge badge-past">Past</span>
-              <% } else { %><span class="badge badge-published">Published</span><% } %>
+              <% if (c.status === 'draft') { %><span class="badge badge-draft">Hidden (draft)</span>
+              <% } else if (past) { %><span class="badge badge-published">Live on website</span> <span class="badge badge-past">Past</span>
+              <% } else { %><span class="badge badge-published">Live on website</span><% } %>
               <% if (c.images_are_stand_ins) { %><span class="badge badge-sample" title="Photos are placeholders">Stand-in photos</span><% } %>
             </td>
             <td class="td-actions">
